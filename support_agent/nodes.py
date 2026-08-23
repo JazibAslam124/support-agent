@@ -1,3 +1,11 @@
+"""
+Nodes are plain functions: (state) -> partial state update.
+
+Uses Groq for LLM inference. Classification uses a Pydantic schema for
+structured output instead of parsing raw text -- this eliminates a real
+class of bugs (extra words, punctuation, capitalization) that plain
+string parsing is vulnerable to.
+"""
 
 import logging
 
@@ -169,11 +177,7 @@ def refund_agent(state: SupportState) -> dict:
         if approved
         else f"Refund of ${proposed_amount} was not approved by support staff."
     )
-    return {lly. I'm escalating "
-        "your case to a human support agent, who will follow up shortly."
-    )
     return {
-        "messages": [AIMessage(content=message)],
         "messages": [AIMessage(content=message)],
         "refund_amount": proposed_amount,
         "refund_approved": approved,

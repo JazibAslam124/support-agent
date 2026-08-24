@@ -54,7 +54,7 @@ Postgres is optional. Without `DATABASE_URL` set, the graph uses
 `DATABASE_URL` to a real Postgres connection string to persist
 conversations across restarts.
 
-## Run it -- three ways
+## Run it -- three ways (plus Docker)
 
 ### 1. Streamlit UI (recommended for demos)
 
@@ -95,6 +95,23 @@ curl -X POST localhost:8000/approve \
   -d '{"customer_id": "demo-customer-1", "decision": "approve"}'
 ```
 
+### 4. Docker (containerized)
+
+Runs the Streamlit app inside an isolated container -- same behavior as
+running it directly, but with the entire Python environment and every
+dependency baked into the image, so it runs identically on any machine
+with Docker installed.
+
+```bash
+docker build -t support-agent .
+docker run -p 8501:8501 --env-file .env support-agent
+```
+
+Then open `http://localhost:8501`. `--env-file .env` passes your
+`GROQ_API_KEY` into the container as an environment variable -- secrets
+are never baked into the image itself, since `.env` is excluded via
+`.dockerignore`.
+
 ## Tests
 
 ```bash
@@ -117,6 +134,8 @@ since these are real LLM calls, not mocks.
 | `api.py` | FastAPI HTTP wrapper |
 | `app.py` | Streamlit UI |
 | `tests/test_classification.py` | Eval suite |
+| `Dockerfile` | Container image definition -- Python base image, dependencies, Streamlit entrypoint |
+| `.dockerignore` | Excludes venv, .env, .git, and other non-essential files from the image |
 
 ## Design notes
 

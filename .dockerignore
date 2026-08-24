@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.git/
+.gitignore
+.streamlit/
+support_agent/data/*.db
+tests/
+.pytest_cache/
